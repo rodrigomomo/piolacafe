@@ -1,0 +1,2041 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'self';
+    script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com;
+    style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com;
+    img-src 'self' https://images.unsplash.com data:;
+    font-src 'self' https://cdnjs.cloudflare.com https://fonts.gstatic.com;
+    frame-src 'self' https://www.google.com https://www.google.es;
+    connect-src 'self';
+  ">
+  <meta name="description" content="Piola Burguer Café - Hamburguesas artesanales y café de especialidad en Málaga. Ingredientes premium, sabores únicos y ambiente acogedor.">
+  <meta name="keywords" content="hamburguesas, café, Málaga, comida rápida gourmet, tostas, desayunos, almuerzos, restaurante, cafetería, gourmet, artesanal, tapas, entrantes, montados, camperos">
+  <title>Piola Burguer Café | Hamburguesas Artesanales & Café de Especialidad en Málaga</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Importación de fuentes de Google Fonts */
+    @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap');
+    
+    /* Variables CSS para una gestión de estilos más sencilla y consistente */
+    :root {
+      --primary-color: #6F4E37; /* Marrón café oscuro */
+      --secondary-color: #8B4513; /* Marrón silla, un tono más cálido de café */
+      --accent-color: #D2B48C; /* Beige claro, tono de acento */
+      --light-bg: #F5F5DC; /* Beige muy claro para el fondo */
+      --dark-text: #36221A; /* Marrón muy oscuro para el texto principal */
+      --light-text: #fff; /* Texto blanco */
+      --gray-text: #5A4A42; /* Marrón medio para texto secundario */
+      --shadow: 0 4px 6px rgba(0,0,0,0.1); /* Sombra estándar */
+      --transition: all 0.3s ease; /* Transición suave para efectos */
+    }
+    
+    /* Reset básico para eliminar márgenes y paddings por defecto */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    /* Estilos generales del cuerpo de la página */
+    body {
+      font-family: 'Poppins', sans-serif; /* Fuente principal para el texto */
+      background-color: var(--light-bg);
+      color: var(--dark-text);
+      line-height: 1.6;
+      overflow-x: hidden; /* Evita el scroll horizontal */
+    }
+    
+    /* Estilos del encabezado */
+    header {
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); /* Degradado de fondo */
+      color: var(--light-text);
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden; /* Para el efecto de la superposición */
+    }
+    
+    /* Superposición decorativa en el encabezado */
+    header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path fill="rgba(255,255,255,0.05)" d="M0,0 L100,0 L100,100 L0,100 Z" /></svg>');
+      background-size: cover;
+      pointer-events: none; /* Permite hacer clic a través de la superposición */
+    }
+    
+    header h1 {
+      font-family: 'Dancing Script', cursive; /* Fuente decorativa para el título */
+      font-size: 3.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      text-shadow: 3px 3px 6px rgba(0,0,0,0.4); /* Sombra para el texto */
+      letter-spacing: 2px;
+      position: relative;
+    }
+    
+    header p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+      position: relative;
+      font-weight: 300;
+    }
+    
+    /* Estilos de la barra de navegación */
+    nav {
+      background-color: #fff;
+      padding: 1rem;
+      box-shadow: var(--shadow);
+      position: sticky; /* Navegación pegajosa al hacer scroll */
+      top: 0;
+      z-index: 100; /* Asegura que esté por encima de otros elementos */
+      transition: var(--transition); /* Transición para el cambio de estilo al scroll */
+      display: flex;
+      justify-content: center; /* Centra los elementos de navegación */
+      align-items: center;
+      flex-wrap: wrap; /* Permite que los elementos se envuelvan en pantallas pequeñas */
+    }
+
+    /* Estilos del botón de menú hamburguesa */
+    .menu-toggle {
+      display: none; /* Oculto por defecto en desktop */
+      font-size: 1.8rem;
+      color: var(--primary-color);
+      cursor: pointer;
+      padding: 0.5rem 1rem;
+      border-radius: 5px;
+      transition: var(--transition);
+    }
+
+    .menu-toggle:hover {
+      background-color: var(--accent-color);
+    }
+    
+    /* Contenedor de enlaces de navegación */
+    .nav-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      width: 100%; /* Ocupa todo el ancho en móvil por defecto, se ajusta en desktop */
+    }
+
+    nav a {
+      color: var(--primary-color);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 0.4rem 0.8rem; /* Reducido el padding para hacer los enlaces más pequeños */
+      border-radius: 25px;
+      transition: var(--transition);
+      text-transform: uppercase;
+      font-size: 0.85rem; /* Reducido el tamaño de fuente */
+      letter-spacing: 1px;
+    }
+    
+    nav a:hover {
+      background-color: var(--primary-color);
+      color: white;
+      transform: translateY(-2px); /* Efecto de elevación al pasar el ratón */
+    }
+    
+    /* Estilos de la sección hero (portada) */
+    .hero {
+      /* Imagen de fondo con superposición de color para mejorar la legibilidad del texto */
+      background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                  url('https://images.unsplash.com/photo-1565299507177-b0ac66763828?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed; /* Efecto parallax */
+      height: 80vh;
+      min-height: 600px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--light-text);
+      text-align: center;
+      position: relative;
+    }
+    
+    /* Efecto de desvanecimiento en la parte inferior del hero */
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 100px;
+      background: linear-gradient(transparent, var(--light-bg));
+    }
+    
+    .hero-content {
+      max-width: 800px;
+      padding: 0 2rem;
+      animation: fadeInUp 1s ease-out; /* Animación de entrada */
+    }
+    
+    .hero-content h2 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 4.5rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      text-shadow: 4px 4px 8px rgba(0,0,0,0.8);
+      letter-spacing: 1px;
+      line-height: 1.2;
+    }
+    
+    .hero-content p {
+      font-size: 1.3rem;
+      margin-bottom: 2.5rem;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+      font-weight: 300;
+    }
+    
+    /* Estilos del botón de llamada a la acción */
+    .cta-button {
+      background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+      color: var(--light-text);
+      padding: 1rem 2.5rem;
+      border: none;
+      border-radius: 30px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      text-decoration: none;
+      display: inline-block;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      box-shadow: 0 4px 15px rgba(165, 42, 42, 0.3);
+    }
+    
+    .cta-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(165, 42, 42, 0.4);
+      background: linear-gradient(45deg, var(--accent-color), var(--primary-color));
+    }
+    
+    /* Estilos generales de las secciones */
+    section {
+      padding: 5rem 2rem;
+      max-width: 1200px;
+      margin: auto;
+    }
+    
+    /* Títulos de sección */
+    .section-title {
+      text-align: center;
+      font-size: 2.8rem;
+      color: var(--primary-color);
+      margin-bottom: 3rem;
+      position: relative;
+      font-weight: 700;
+    }
+    
+    /* Línea decorativa bajo los títulos de sección */
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 100px;
+      height: 4px;
+      background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+      margin: 1.5rem auto;
+      border-radius: 2px;
+    }
+    
+    /* Contenedor del menú */
+    .menu {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2.5rem;
+      margin-top: 3rem;
+    }
+    
+    /* Elementos individuales del menú */
+    .menu-item {
+      background: white;
+      padding: 2.5rem 2rem;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+      transition: var(--transition);
+      border: 1px solid rgba(210, 105, 30, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    /* Barra lateral decorativa en los elementos del menú */
+    .menu-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 5px;
+      height: 100%;
+      background: linear-gradient(to bottom, var(--primary-color), var(--secondary-color));
+      transition: var(--transition);
+    }
+    
+    .menu-item:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    }
+    
+    .menu-item:hover::before {
+      width: 8px; /* Aumenta el ancho de la barra al pasar el ratón */
+    }
+    
+    .menu-item h3 {
+      color: var(--primary-color);
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .menu-item .price {
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: var(--secondary-color);
+      float: right;
+      background: rgba(210, 105, 30, 0.1);
+      padding: 0.2rem 0.8rem;
+      border-radius: 20px;
+    }
+    
+    .menu-item .description {
+      color: var(--gray-text);
+      margin-bottom: 1rem;
+      clear: both; /* Limpia el float del precio */
+      font-weight: 300;
+    }
+
+    /* Estilos para la imagen del menú (sugerencia de mejora) */
+    .menu-item .item-image {
+      width: 100%;
+      height: 200px; /* Altura fija para las imágenes del menú */
+      object-fit: cover; /* Asegura que la imagen cubra el área sin distorsionarse */
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      transition: transform 0.3s ease;
+    }
+
+    .menu-item .item-image:hover {
+        transform: scale(1.03); /* Ligero zoom al pasar el ratón */
+    }
+    
+    /* Categorías del menú */
+    .menu-category {
+      margin-top: 5rem;
+    }
+    
+    .menu-category h3 {
+      font-size: 2rem;
+      color: var(--secondary-color);
+      margin-bottom: 2rem;
+      text-align: center;
+      position: relative;
+      display: inline-block;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 0 2rem;
+    }
+    
+    /* Líneas decorativas a los lados de los títulos de categoría */
+    .menu-category h3::before,
+    .menu-category h3::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 50px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--secondary-color), transparent);
+    }
+    
+    .menu-category h3::before {
+      left: -50px;
+    }
+    
+    .menu-category h3::after {
+      right: -50px;
+      background: linear-gradient(90deg, transparent, var(--secondary-color));
+    }
+    
+    /* Sección "Nosotros" */
+    .about {
+      background: white;
+      border-radius: 20px;
+      padding: 4rem;
+      margin: 5rem auto; /* Centrado y con margen */
+      text-align: center;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    /* Barra superior decorativa en la sección "Nosotros" */
+    .about::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 10px;
+      background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    }
+    
+    .about p {
+      font-size: 1.1rem;
+      color: var(--gray-text);
+      max-width: 800px;
+      margin: 0 auto 2rem;
+      line-height: 1.8;
+    }
+    
+    /* Contenedor de características (Ingredientes Frescos, Hecho con Pasión, Reconocimientos) */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 3rem;
+      margin-top: 5rem;
+    }
+    
+    .feature {
+      text-align: center;
+      padding: 3rem 2rem;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+      transition: var(--transition);
+      position: relative; /* Added for absolute positioning of the gift icon */
+    }
+    
+    .feature:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+    }
+    
+    .feature-icon {
+      font-size: 3.5rem;
+      margin-bottom: 1.5rem;
+      color: var(--secondary-color);
+    }
+    
+    .feature h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: var(--primary-color);
+    }
+    
+    .feature p {
+      color: var(--gray-text);
+      font-weight: 300;
+    }
+
+    /* Estilos para la sección de Reseñas (Acordeón) */
+    .review-section {
+      background: white;
+      border-radius: 20px;
+      padding: 4rem;
+      margin: 5rem auto;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .review-section .section-title {
+      cursor: pointer; /* Indica que el título es clickeable */
+      margin-bottom: 1rem; /* Ajuste para el espacio debajo del título */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .review-section .section-title i {
+      transition: transform 0.3s ease; /* Transición para el icono de flecha */
+    }
+
+    .review-section .section-title.collapsed i {
+      transform: rotate(-90deg); /* Gira la flecha cuando está colapsado */
+    }
+
+    .review-section-content {
+      max-height: 0; /* Oculto por defecto */
+      overflow: hidden;
+      transition: max-height 0.7s ease-out, opacity 0.7s ease-out; /* Transición para el despliegue */
+      opacity: 0; /* Inicia invisible */
+      padding-top: 0; /* Sin padding superior cuando está colapsado */
+    }
+
+    .review-section-content.expanded {
+      max-height: 1000px; /* Suficientemente grande para mostrar todo el contenido */
+      opacity: 1; /* Se vuelve visible */
+      padding-top: 2rem; /* Añade padding superior cuando está expandido */
+    }
+
+    .review-section p {
+      text-align: center;
+      font-size: 1.1rem;
+      color: var(--gray-text);
+      max-width: 800px;
+      margin: 0 auto 2rem;
+      line-height: 1.8;
+    }
+
+    .review-section form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      max-width: 600px;
+      margin: 2rem auto 0;
+      text-align: left;
+    }
+
+    .review-section label {
+      font-weight: 600;
+      color: var(--dark-text);
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .review-section input[type="text"],
+    .review-section input[type="email"],
+    .review-section textarea,
+    .review-section select,
+    .review-section input[type="file"] { /* Añadido input type="file" */
+      width: 100%;
+      padding: 1rem;
+      border: 1px solid var(--accent-color);
+      border-radius: 8px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1rem;
+      color: var(--dark-text);
+      background-color: var(--light-bg);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .review-section input[type="text"]:focus,
+    .review-section input[type="email"]:focus,
+    .review-section textarea:focus,
+    .review-section select:focus,
+    .review-section input[type="file"]:focus { /* Añadido input type="file" */
+      border-color: var(--secondary-color);
+      box-shadow: 0 0 0 3px rgba(139, 69, 19, 0.2);
+      outline: none;
+    }
+
+    .review-section textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .review-section input[type="submit"] {
+      background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+      color: var(--light-text);
+      padding: 1rem 2.5rem;
+      border: none;
+      border-radius: 30px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      box-shadow: 0 4px 15px rgba(111, 78, 55, 0.3);
+    }
+
+    .review-section input[type="submit"]:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(111, 78, 55, 0.4);
+      background: linear-gradient(45deg, var(--secondary-color), var(--primary-color));
+    }
+
+    /* Estilos para la sección de Trabaja con Nosotros (Acordeón) */
+    .work-with-us {
+      background: white; /* Cambiado a blanco para que coincida con otras secciones de contenido */
+      border-radius: 20px;
+      padding: 4rem;
+      margin: 5rem auto;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .work-with-us .section-title {
+      cursor: pointer; /* Indica que el título es clickeable */
+      margin-bottom: 1rem; /* Ajuste para el espacio debajo del título */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .work-with-us .section-title i {
+      transition: transform 0.3s ease; /* Transición para el icono de flecha */
+    }
+
+    .work-with-us .section-title.collapsed i {
+      transform: rotate(-90deg); /* Gira la flecha cuando está colapsado */
+    }
+
+    .work-with-us-content {
+      max-height: 0; /* Oculto por defecto */
+      overflow: hidden;
+      transition: max-height 0.7s ease-out, opacity 0.7s ease-out; /* Transición para el despliegue */
+      opacity: 0; /* Inicia invisible */
+      padding-top: 0; /* Sin padding superior cuando está colapsado */
+    }
+
+    .work-with-us-content.expanded {
+      max-height: 1000px; /* Suficientemente grande para mostrar todo el contenido */
+      opacity: 1; /* Se vuelve visible */
+      padding-top: 2rem; /* Añade padding superior cuando está expandido */
+    }
+
+    .work-with-us p {
+      text-align: center;
+      font-size: 1.1rem;
+      color: var(--gray-text);
+      max-width: 800px;
+      margin: 0 auto 2rem;
+      line-height: 1.8;
+    }
+
+    .work-with-us form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      max-width: 600px;
+      margin: 2rem auto 0;
+      text-align: left;
+    }
+
+    .work-with-us label {
+      font-weight: 600;
+      color: var(--dark-text);
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .work-with-us input[type="text"],
+    .work-with-us input[type="email"],
+    .work-with-us input[type="tel"],
+    .work-with-us textarea,
+    .work-with-us input[type="file"] {
+      width: 100%;
+      padding: 1rem;
+      border: 1px solid var(--accent-color);
+      border-radius: 8px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1rem;
+      color: var(--dark-text);
+      background-color: var(--light-bg); /* Fondo más claro para los inputs */
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .work-with-us input[type="text"]:focus,
+    .work-with-us input[type="email"]:focus,
+    .work-with-us input[type="tel"]:focus,
+    .work-with-us textarea:focus {
+      border-color: var(--secondary-color);
+      box-shadow: 0 0 0 3px rgba(139, 69, 19, 0.2);
+      outline: none;
+    }
+
+    .work-with-us textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .work-with-us input[type="submit"] {
+      background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+      color: var(--light-text);
+      padding: 1rem 2.5rem;
+      border: none;
+      border-radius: 30px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      box-shadow: 0 4px 15px rgba(111, 78, 55, 0.3);
+    }
+
+    .work-with-us input[type="submit"]:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(111, 78, 55, 0.4);
+      background: linear-gradient(45deg, var(--secondary-color), var(--primary-color));
+    }
+    
+    /* Estilos de la sección de contacto */
+    .contact {
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      color: var(--light-text);
+      border-radius: 20px;
+      text-align: center;
+      padding: 4rem 2rem;
+      margin-top: 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    /* Superposición decorativa en la sección de contacto */
+    .contact::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path fill="rgba(255,255,255,0.05)" d="M0,0 L100,0 L100,100 L0,100 Z" /></svg>');
+      pointer-events: none;
+    }
+    
+    .contact .section-title {
+      color: var(--light-text);
+      position: relative;
+    }
+    
+    .contact .section-title::after {
+      background: rgba(255,255,255,0.5);
+    }
+    
+    .contact-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 3rem;
+      margin-top: 3rem;
+      position: relative;
+    }
+    
+    .contact-item {
+      background: rgba(255,255,255,0.1);
+      padding: 2rem;
+      border-radius: 15px;
+      backdrop-filter: blur(5px); /* Efecto de desenfoque en el fondo */
+      transition: var(--transition);
+    }
+    
+    .contact-item:hover {
+      transform: translateY(-5px);
+      background: rgba(255,255,255,0.15);
+    }
+    
+    .contact-item h4 {
+      margin-bottom: 1rem;
+      font-size: 1.3rem;
+      font-weight: 600;
+    }
+    
+    .contact-item p {
+      font-weight: 300;
+      opacity: 0.9;
+    }
+    
+    .contact-item i {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: white;
+    }
+
+    /* Botón de hacer reserva en la sección de contacto */
+    .contact .cta-button {
+        margin-top: 3rem;
+        background: var(--light-text);
+        color: var(--primary-color);
+        box-shadow: 0 4px 15px rgba(255,255,255,0.3);
+    }
+
+    .contact .cta-button:hover {
+        background: var(--light-bg);
+        color: var(--secondary-color);
+        box-shadow: 0 8px 25px rgba(255,255,255,0.4);
+    }
+    
+    /* Contenedor del mapa */
+    .map-container {
+      margin-top: 4rem;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      height: 400px;
+    }
+    
+    .map-container iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    
+    /* Pie de página */
+    footer {
+      background: linear-gradient(135deg, #222, #444);
+      color: var(--light-text);
+      text-align: center;
+      padding: 4rem 2rem;
+      margin-top: 5rem;
+      position: relative;
+    }
+    
+    /* Barra superior decorativa en el pie de página */
+    footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    }
+    
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 3rem;
+      text-align: left;
+    }
+    
+    .footer-column h4 {
+      font-size: 1.3rem;
+      margin-bottom: 1.5rem;
+      color: var(--light-text);
+      position: relative;
+      padding-bottom: 0.5rem;
+    }
+    
+    .footer-column h4::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 50px;
+      height: 2px;
+      background: var(--secondary-color);
+    }
+    
+    .footer-column p, .footer-column a {
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 1rem;
+      display: block;
+      font-weight: 300;
+      transition: var(--transition);
+      text-decoration: none;
+    }
+    
+    .footer-column a:hover {
+      color: var(--light-text);
+      padding-left: 5px; /* Efecto de indentación al pasar el ratón */
+    }
+    
+    .social-links {
+      margin: 2rem 0;
+    }
+    
+    .social-links a {
+      color: var(--light-text);
+      font-size: 1.5rem;
+      margin: 0 1rem;
+      text-decoration: none;
+      transition: var(--transition);
+      display: inline-block;
+      width: 45px;
+      height: 45px;
+      line-height: 45px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+    }
+    
+    .social-links a:hover {
+      background: var(--secondary-color);
+      transform: translateY(-3px);
+    }
+    
+    .copyright {
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      color: rgba(255,255,255,0.7);
+      font-size: 0.9rem;
+      font-weight: 300;
+    }
+    
+    /* Animaciones */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Clases para animaciones al hacer scroll */
+    .initial-hidden {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .animate-visible {
+      opacity: 1 !important;
+      transform: translateY(0) !important;
+    }
+
+    /* Estilos para el icono de regalo oculto */
+    .hidden-gift-icon {
+      position: absolute;
+      bottom: 15px; /* Ajusta la posición según sea necesario */
+      right: 15px; /* Ajusta la posición según sea necesario */
+      font-size: 0.8rem; /* Muy pequeña */
+      color: var(--gray-text); /* Se mezcla con el fondo */
+      opacity: 0.2; /* Desvanecida */
+      cursor: pointer;
+      transition: all 0.3s ease;
+      z-index: 1; /* Asegura que sea clickeable */
+    }
+
+    .hidden-gift-icon:hover {
+      font-size: 2.5rem; /* Más grande al pasar el ratón */
+      opacity: 1; /* Completamente visible */
+      color: var(--secondary-color); /* Color más prominente */
+      transform: scale(1.2); /* Ligero zoom */
+    }
+
+    /* Contenedor para las tres tazas de premio (overlay) */
+    .prize-cups-container {
+      position: fixed; /* Fixed position for overlay */
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.7); /* Dark overlay */
+      display: none; /* Oculto por defecto */
+      justify-content: center;
+      align-items: center; /* Center vertically */
+      gap: 20px;
+      flex-wrap: wrap;
+      z-index: 999; /* Below discount message, but above content */
+      animation: fadeIn 0.3s ease-out forwards; /* Smooth appearance */
+    }
+
+    /* Animación para el overlay */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Estilos para cada taza individual de premio */
+    .cup-choice {
+      font-size: 3rem; /* Más grande que la taza inicial */
+      color: var(--primary-color);
+      cursor: pointer;
+      transition: transform 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+      padding: 10px;
+      border-radius: 10px;
+      background-color: var(--light-bg);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .cup-choice:hover {
+      transform: translateY(-5px) scale(1.1);
+      color: var(--secondary-color);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    /* Estilos para el mensaje de descuento */
+    .discount-message {
+      position: fixed; /* Posición fija para superponer el contenido */
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background-color: var(--primary-color);
+      color: var(--light-text);
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      z-index: 1000; /* Alto z-index para estar en la parte superior */
+      display: none; /* Oculto por defecto */
+      text-align: center;
+      font-size: 1.2rem;
+      max-width: 80%;
+      animation: fadeInScale 0.5s ease-out forwards; /* Animación de aparición */
+    }
+
+    .discount-message.show {
+      display: block;
+    }
+
+    .discount-message button {
+      background-color: var(--accent-color);
+      color: var(--primary-color);
+      border: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 600;
+      margin-top: 1.5rem;
+      transition: var(--transition);
+    }
+
+    .discount-message button:hover {
+      background-color: #f0c29a;
+      transform: translateY(-2px);
+    }
+
+    @keyframes fadeInScale {
+      from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.8);
+      }
+      to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+      }
+    }
+    
+    /* Responsive */
+    @media (max-width: 992px) {
+      .hero-content h2 {
+        font-size: 3.5rem;
+      }
+      
+      section {
+        padding: 4rem 1.5rem;
+      }
+
+      /* Mostrar el botón de menú hamburguesa */
+      .menu-toggle {
+        display: block;
+        width: 100%; /* Ocupa todo el ancho para centrarlo */
+        text-align: right; /* Alinea el icono a la derecha */
+        padding-right: 2rem; /* Espaciado desde el borde */
+      }
+      
+      /* Ocultar los enlaces de navegación por defecto en móvil */
+      .nav-links {
+        display: none;
+        flex-direction: column; /* Apila los enlaces verticalmente */
+        width: 100%;
+        text-align: center;
+        gap: 0.5rem; /* Reduce el espacio entre enlaces en móvil */
+        padding-top: 1rem; /* Espacio superior cuando se despliega */
+      }
+
+      /* Mostrar los enlaces cuando el menú está activo */
+      .nav-links.active {
+        display: flex;
+      }
+
+      nav {
+        flex-direction: column; /* Apila el toggle y los enlaces verticalmente */
+        align-items: flex-end; /* Alinea el toggle a la derecha */
+        padding: 0.5rem 0; /* Ajusta el padding de la nav */
+      }
+
+      nav a {
+        padding: 0.8rem 1rem; /* Aumenta el padding para facilitar el toque */
+        font-size: 1rem; /* Aumenta el tamaño de fuente para legibilidad */
+        width: 90%; /* Ocupa casi todo el ancho para un mejor área de toque */
+        margin: 0 auto; /* Centra los enlaces */
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .hero {
+        height: 70vh;
+        min-height: 500px;
+        background-attachment: scroll; /* Deshabilita parallax en móviles para mejor rendimiento */
+      }
+      
+      .hero-content h2 {
+        font-size: 2.8rem;
+      }
+      
+      .hero-content p {
+        font-size: 1.1rem;
+      }
+      
+      .section-title {
+        font-size: 2.2rem;
+      }
+      
+      .about {
+        padding: 3rem 1.5rem; /* Restaurar padding para la sección about */
+        margin: 5rem auto; /* Restaurar margen para la sección about */
+        box-shadow: var(--shadow); /* Restaurar sombra para la sección about */
+      }
+      .about::before {
+        height: 10px; /* Restaurar la barra decorativa */
+      }
+      
+      .menu-item {
+        padding: 2rem 1.5rem;
+      }
+      
+      .footer-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      
+      .footer-column h4::after {
+        left: 50%;
+        transform: translateX(-50%);
+      }
+    }
+    
+    @media (max-width: 480px) {
+      header h1 {
+        font-size: 2.5rem;
+      }
+      
+      .hero-content h2 {
+        font-size: 2.2rem;
+      }
+      
+      .cta-button {
+        padding: 0.8rem 1.8rem;
+        font-size: 1rem;
+      }
+      
+      .section-title {
+        font-size: 1.8rem;
+      }
+      
+      .menu {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Piola Burguer Café</h1>
+    <p>Experiencia gourmet en cada bocado</p>
+  </header>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "name": "Piola Burguer Café",
+  "url": "https://www.piolaburguer.es", "image": "https://www.tu-web.com/images/logo.png", "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "C. Villafuerte, 42",
+    "addressLocality": "Málaga",
+    "addressRegion": "Málaga",
+    "postalCode": "29017",
+    "addressCountry": "ES"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 36.721264,
+    "longitude": -4.421256
+  },
+  "priceRange": "$$",
+  "telephone": "+34951468972",
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday"],
+      "opens": "08:30",
+      "closes": "13:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday"],
+      "opens": "19:30",
+      "closes": "22:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Friday",
+      "opens": "08:30",
+      "closes": "13:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Friday",
+      "opens": "20:00",
+      "closes": "23:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Saturday",
+      "opens": "09:00",
+      "closes": "13:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Saturday",
+      "opens": "20:00",
+      "closes": "23:00"
+    }
+  ],
+  "servesCuisine": "Hamburguesas, Tostas, Café",
+  "acceptsReservations": "False",
+  "hasMenu": {
+    "@type": "Menu",
+    "name": "Menú de Piola Burguer Café",
+    "description": "Menú completo de hamburguesas, tostas gourmet, desayunos y especialidades."
+  }
+}
+</script>
+  <nav>
+    <div class="menu-toggle" id="mobile-menu">
+      <i class="fas fa-bars"></i>
+    </div>
+    <div class="nav-links">
+      <a href="#inicio"><i class="fas fa-home"></i> Inicio</a>
+      <a href="#nosotros"><i class="fas fa-info-circle"></i> Nosotros</a>
+      <a href="#menu"><i class="fas fa-utensils"></i> Menú</a>
+      <a href="#trabaja-con-nosotros"><i class="fas fa-briefcase"></i> Trabaja con Nosotros</a>
+      <a href="#reseñas"><i class="fas fa-star"></i> Reseñas</a>
+      <a href="#contacto"><i class="fas fa-map-marker-alt"></i> Contacto</a>
+    </div>
+  </nav>
+
+  <section id="inicio" class="hero">
+    <div class="hero-content">
+      <h2>Sabores que inspiran</h2>
+      <p>Descubre nuestra selección de hamburguesas artesanales, tostas gourmet y café de especialidad en el corazón de Málaga</p>
+      <a href="#menu" class="cta-button">Explorar Menú</a>
+    </div>
+  </section>
+
+  <section id="nosotros" class="about">
+    <h2 class="section-title">Nuestra Esencia "Piola"</h2>
+    <p>En el lunfardo argentino, la palabra “piola” tiene un valor emocional muy potente. Va más allá de lo simpático o lo cool. Ser piola es ser buena onda, auténtico, cercano, creativo, con chispa, con carisma. Es una persona que cae bien, que tiene estilo, pero sin pretensiones. Es un lugar donde te sentís cómodo, relajado, como en casa, pero con un plus.</p>
+    
+    <p>Y ese es el punto clave: el alma de Piola ya está en el nombre, pero aún no se ha contado.</p>
+    
+    <p>Piola no es solo una palabra, es una experiencia.</p>
+    
+    <p>Una experiencia que puede convertirse en una comunidad de clientes fieles, que no solo van a comer o desayñar, sino a sentirse identificados con una forma de ser y de vivir.</p>
+    
+    <div class="features">
+      <div class="feature initial-hidden">
+        <div class="feature-icon"><i class="fas fa-leaf"></i></div>
+        <h3>Ingredientes Frescos</h3>
+        <p>Trabajamos directamente con productores locales para garantizar la máxima frescura y calidad en cada ingrediente.</p>
+      </div>
+      
+      <div class="feature initial-hidden">
+        <div class="feature-icon"><i class="fas fa-heart"></i></div>
+        <h3>Hecho con Pasión</h3>
+        <p>Cada plato es preparado artesanalmente con atención al detalle y amor por la buena cocina.</p>
+      </div>
+      
+      <div class="feature initial-hidden">
+        <div class="feature-icon"><i class="fas fa-award"></i></div>
+        <h3>Ambiente Piola</h3>
+        <p>Un espacio donde la buena onda y el carisma se encuentran con sabores únicos.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <p style="text-align: center; font-size: 1.1rem; color: var(--gray-text); margin-bottom: 1rem;">Ten el ojo bien abierto y encuentra nuestro regalo en nuestra carta</p>
+    <h2 class="section-title">Nuestra Carta</h2>
+    
+    <div class="menu-category">
+      <h3>Hamburguesas</h3>
+    </div>
+    <div class="menu">
+      <div class="menu-item initial-hidden">
+        <h3><i class="fas fa-burger"></i> Hamburguesa Sola</h3>
+        <span class="price">4,00€</span>
+        <p class="description">Pan brioche, burguer ternera, mayonesa y ketchup.</p>
+      </div>
+      
+      <div class="menu-item initial-hidden">
+        <h3><i class="fas fa-bacon"></i> Baconsqueso</h3>
+        <span class="price">4,90€</span>
+        <p class="description">Pan brioche, burguer ternera, queso cheddar, bacon, mayonesa y ketchup.</p>
+      </div>
+
+      <div class="menu-item initial-hidden">
+        <h3><i class="fas fa-cheese"></i> Completa</h3>
+        <span class="price">4,90€</span>
+        <p class="description">Pan brioche, burguer ternera, queso cheddar, lechuga, tomate, cebolla, ketchup y mayonesa.</p>
+      </div>
+
+      <div class="menu-item initial-hidden">
+        <h3><i class="fas fa-cow"></i> De Buey</h3>
+        <span class="price">7,50€</span>
+        <p class="description">Pan brioche, burguer de buey 200grs, queso cheddar, lechuga, tomate, cebolla, ketchup y mayonesa.</p>
+      </div>
+
+      <div class="menu-item initial-hidden">
+        <h3><i class="fas fa-drumstick-bite"></i> Fachera</h3>
+        <span class="price">7,50€</span>
+        <p class="description">Pan brioche, burguer pollo crujiente, bacon, lechuga, tomate y mayonesa.</p>
+      </div>
+
+      <div class="menu-item initial-hidden">
+        <h3><i class="fas fa-burger"></i> Doble Crush</h3>
+        <span class="price">7,80€</span>
+        <p class="description">Pan brioche, doble burguer ternera, doble de queso cheddar, bacon, huevo, cebolla crispy y salsa american burguer.</p>
+      </div>
+
+      <div class="menu-item initial-hidden">
+        <h3><i class="fas fa-cheese"></i> Re Piola</h3>
+        <span class="price">9,30€</span>
+        <p class="description">Pan brioche, burguer de buey 200grs, queso de cabra, cebolla caramelizada, bacon y mermelada de fresa.</p>
+      </div>
+
+      <div class="menu-item initial-hidden">
+        <h3><i class="fas fa-egg"></i> Suprema</h3>
+        <span class="price">10,00€</span>
+        <p class="description">Pan brioche, burguer de buey 200grs, queso cheddar, bacon, huevo, jamón cocido, cebolla caramelizada y salsa barbacoa.</p>
+      </div>
+
+      <div class="menu-item initial-hidden">
+        <h3><i class="fas fa-hat-cowboy"></i> Texana</h3>
+        <span class="price">11,00€</span>
+        <p class="description">Pan brioche, burguer de buey 200grs, doble queso cheddar, aros de cebolla, bacon y salsa american burguer.</p>
+      </div>
+
+      <div class="menu-item initial-hidden">
+        <h3><i class="fas fa-piggy-bank"></i> Pulled Pork</h3>
+        <span class="price">12,50€</span>
+        <p class="description">Pan brioche, burguer de buey 200grs, doble queso cheddar, bacon, pulled pork, cebolla caramelizada y salsa alioli.</p>
+      </div>
+    </div>
+
+    <div class="menu-category">
+      <h3>Tostas Gourmet</h3>
+    </div>
+    <div class="menu">
+      <div class="menu-item initial-hidden">
+        <h3><i class="fas fa-fish"></i> Tosta Salmón Plus</h3>
+        <span class="price">4,80€</span>
+        <p class="description">Salmón noruego de primera calidad, aguacate hass maduro, philadelphia y chía sobre pan de masa madre tostado. Acompañado de mezclum fresco y reducción de vinagre balsámico.</p>
+      </div>
+      
+      <div class="menu-item initial-hidden">
+        <h3><i class="fas fa-seedling"></i> Tosta Aguacate Plus</h3>
+        <span class="price">5,90€</span>
+        <p class="description">Aguacate hass, pechuga de pavo ahumado, philadelphia light, chía y un toque de limón de Pica. Pan integral tostado con semillas de sésamo.</p>
+      </div>
+    </div>
+    
+    <div class="menu-category">
+      <h3>Especialidades de la Casa</h3>
+    </div>
+    <div class="menu">
+      <div class="menu-item initial-hidden">
+        <h3><i class="fas fa-drumstick-bite"></i> Especial Nam-Nam</h3>
+        <span class="price">3,80€/4,80€</span>
+        <p class="description">Pollo marinado 24h en especias secretas, queso gouda, bacon crujiente, lechuga mantecosa y alioli casero. Pan brioche recién horneado.</p>
+      </div>
+      
+      <div class="menu-item initial-hidden">
+        <h3><i class="fas fa-cheese"></i> Especial Caprina</h3>
+        <span class="price">3,80€/4,80€</span>
+        <p class="description">Queso de cabra madurado, cebolla caramelizada con vino tinto, bacon crispy y rúcula. Pan de cristal con nueces.</p>
+      </div>
+    </div>
+
+    <div class="menu-category">
+      <h3>Tapas</h3>
+    </div>
+    <div class="menu">
+      <div class="menu-item initial-hidden">
+        <h3><i class="fas fa-egg"></i> Pincho Tortilla</h3>
+        <span class="price">2,00€</span>
+        <p class="description">Clásico pincho de tortilla española.</p>
+      </div>
+      <div class="menu-item initial-hidden">
+        <h3><i class="fas fa-salad"></i> Ensaladilla Rusa</h3>
+        <span class="price">2,00€</span>
+        <p class="description">Deliciosa ensaladilla rusa casera.</p>
+      </div>
+      <div class="menu-item initial-hidden">
+        <h3><i class="fas fa-drumstick-bite"></i> Croquetas de Rabo de Toro</h3>
+        <span class="price">2,70€</span>
+        <p class="description">Cremosas croquetas de rabo de toro.</p>
+      </div>
+      <div class="menu-item initial-hidden">
+        <h3><i class="fas fa-utensils"></i> Croquetas de Cocido</h3>
+        <span class="price">2,50€</span>
+        <p class="description">Sabrosas croquetas de cocido casero.</p>
+      </div>
+      <div class="menu-item initial-hidden">
+        <h3><i class="fas fa-shrimp"></i> Croqueta Gamba Ajillo</h3>
+        <span class="price">2,70€</span>
+        <p class="description">Exquisita croqueta de gamba al ajillo.</p>
+      </div>
+      <div class="menu-item initial-hidden">
+        <h3><i class="fas fa-sausage"></i> Choripan con Chimichurri</h3>
+        <span class="price">2,50€</span>
+        <p class="description">Choripán con auténtico chimichurri argentino.</p>
+      </div>
+      <div class="menu-item initial-hidden">
+        <h3><i class="fas fa-shrimp"></i> Gambas al Pil-Pil</h3>
+        <span class="price">3,00€</span>
+        <p class="description">Gambas frescas cocinadas en aceite de oliva, ajo y guindilla.</p>
+      </div>
+      <div class="menu-item initial-hidden">
+        <h3><i class="fas fa-meatball"></i> Albóndigas con Tomate</h3>
+        <span class="price">2,50€</span>
+        <p class="description">Albóndigas caseras en salsa de tomate.</p>
+      </div>
+      <div class="menu-item initial-hidden">
+        <h3><i class="fas fa-chicken"></i> Pinchito de Pollo</h3>
+        <span class="price">2,50€</span>
+        <p class="description">Brocheta de pollo marinado a la plancha.</p>
+      </div>
+      <div class="menu-item initial-hidden">
+        <h3><i class="fas fa-cookie"></i> Donut Crujiente Pollo</h3>
+        <span class="price">2,50€</span>
+        <p class="description">Original donut salado con pollo crujiente.</p>
+      </div>
+    </div>
+
+    <div class="menu-category">
+      <h3>Entrantes</h3>
+    </div>
+    <div class="menu">
+      <div class="menu-item initial-hidden">
+        <h3><i class="fas fa-french-fries"></i> Patatas Fritas</h3>
+        <span class="price">3,00€/5,00€</span>
+        <p class="description">Crujientes patatas fritas, opción de tamaño.</p>
+      </div>
+      <div class="menu-item initial-hidden">
+        <h3><i class="fas fa-garlic"></i> Patatas con Alioli</h3>
+        <span class="price">3,50€/6,00€</span>
+        <p class="description">Patatas fritas acompañadas de alioli casero.</p>
+      </div>
+      <div class="menu-item initial-hidden">
+        <h3><i class="fas fa-pepper-hot"></i> Patatas Bravas</h3>
+        <span class="price">4,00€/7,00€</span>
+        <p class="description">Patatas fritas con nuestra salsa brava picante.</p>
+      </div>
+      <div class="menu-item initial-hidden">
+        <h3><i class="fas fa-chicken"></i> Nuguets de Pollo</h3>
+        <span class="price">4,50€/6,50€</span>
+        <p class="description">Tiernos nuggets de pollo, perfectos para compartir.</p>
+      </div>
+      <div class="menu-item initial-hidden">
+        <h3><i class="fas fa-drumstick-bite"></i> Alitas de Pollo</h3>
+        <span class="price">5,00€/8,50€</span>
+        <p class="description">Jugosas alitas de pollo, ideales como entrante.</p>
+      </div>
+      <div class="menu-item initial-hidden">
+        <h3><i class="fas fa-piggy-bank"></i> Patatas Pull Pork</h3>
+        <span class="price">8,00€</span>
+        <p class="description">Patatas fritas cubiertas con pulled pork y salsa especial.</p>
+      </div>
+      <div class="menu-item initial-hidden">
+        <h3><i class="fas fa-cheese"></i> Cheddar Bites Jalapeños</h3>
+        <span class="price">4,00€</span>
+        <p class="description">Bocaditos de queso cheddar con un toque picante de jalapeños.</p>
+      </div>
+      <div class="menu-item initial-hidden">
+        <h3><i class="fas fa-chicken"></i> Lagrimitas Pollo</h3>
+        <span class="price">4,50€</span>
+        <p class="description">Tiras de pollo empanado, crujientes y deliciosas.</p>
+      </div>
+      <div class="menu-item initial-hidden">
+        <h3><i class="fas fa-onion"></i> Aros de Cebolla</h3>
+        <span class="price">3,00€</span>
+        <p class="description">Crujientes aros de cebolla fritos.</p>
+      </div>
+    </div>
+
+    <div class="menu-category">
+      <h3>Montados</h3>
+    </div>
+    <div class="menu">
+      <div class="menu-item initial-hidden">
+        <h3><i class="fas fa-bread-slice"></i> Lomi</h3>
+        <span class="price">2,20€</span>
+        <p class="description">Cinta de lomo y alioli.</p>
+      </div>
+      <div class="menu-item initial-hidden">
+        <h3><i class="fas fa-bread-slice"></i> Pikolino</h3>
+        <span class="price">2,00€</span>
+        <p class="description">Lomo adobado, tomate y mayonesa.</p>
+      </div>
+      <div class="menu-item initial-hidden">
+        <h3><i class="fas fa-bacon"></i> Bacon</h3>
+        <span class="price">2,00€</span>
+        <p class="description">Bacon y queso.</p>
+      </div>
+      <div class="menu-item initial-hidden">
+        <h3><i class="fas fa-bread-slice"></i> Piolita</h3>
+        <span class="price">2,30€</span>
+        <p class="description">Bacon, queso, pollo y mayonesa.</p>
+      </div>
+      <div class="menu-item initial-hidden">
+        <h3><i class="fas fa-bread-slice"></i> Simba</h3>
+        <span class="price">2,50€</span>
+        <p class="description">Lomo adobado, huevo, pimiento y alioli.</p>
+      </div>
+      <div class="menu-item initial-hidden">
+        <h3><i class="fas fa-bread-slice"></i> Divy</h3>
+        <span class="price">2,50€</span>
+        <p class="description">Lomo adobado, huevo, pimiento y alioli.</p>
+      </div>
+    </div>
+
+    <div class="menu-category">
+      <h3>Camperos Básicos</h3>
+    </div>
+    <div class="menu">
+      <div class="menu-item initial-hidden">
+        <h3><i class="fas fa-sandwich"></i> Sencillo</h3>
+        <span class="price">4,00€</span>
+        <p class="description">Jamón cocido, queso edam, lechuga, tomate y mayonesa.</p>
+      </div>
+      <div class="menu-item initial-hidden">
+        <h3><i class="fas fa-sandwich"></i> Montadito</h3>
+        <span class="price">4,50€</span>
+        <p class="description">Lomo adobado, queso edam, lechuga, tomate y mayonesa.</p>
+      </div>
+      <div class="menu-item initial-hidden">
+        <h3><i class="fas fa-bacon"></i> Bacon</h3>
+        <span class="price">4,50€</span>
+        <p class="description">Bacon, queso edam, lechuga, tomate y mayonesa.</p>
+      </div>
+      <div class="menu-item initial-hidden">
+        <h3><i class="fas fa-fish"></i> Atún</h3>
+        <span class="price">5,00€</span>
+        <p class="description">Atún, lechuga, tomate y mayonesa.</p>
+      </div>
+      <div class="menu-item initial-hidden">
+        <h3><i class="fas fa-chicken"></i> Pollo</h3>
+        <span class="price">5,50€</span>
+        <p class="description">Pollo plancha, jamón cocido, queso edam, lechuga, tomate y mayonesa.</p>
+      </div>
+    </div>
+
+    <div class="menu-category">
+      <h3>Camperos Especiales</h3>
+    </div>
+    <div class="menu">
+      <div class="menu-item initial-hidden">
+        <h3><i class="fas fa-leaf"></i> Vegetariano</h3>
+        <span class="price">5,00€</span>
+        <p class="description">Tortilla francesa, pimiento, cebolla, lechuga, tomate y mayonesa.</p>
+      </div>
+      <div class="menu-item initial-hidden">
+        <h3><i class="fas fa-bacon"></i> Bacon Especial</h3>
+        <span class="price">5,30€</span>
+        <p class="description">Bacon, huevo, cebolla caramelizada, lechuga, tomate y mayonesa.</p>
+      </div>
+      <div class="menu-item initial-hidden">
+        <h3><i class="fas fa-sandwich"></i> Copado</h3>
+        <span class="price">5,50€</span>
+        <p class="description">Tortilla francesa, bacon, queso edam, lechuga, tomate y mayonesa.</p>
+      </div>
+      <div class="menu-item initial-hidden">
+        <h3><i class="fas fa-pepper-hot"></i> Serranito</h3>
+        <span class="price">5,70€</span>
+        <p class="description">Pollo/cerdo, jamón serrano, tomate, pimientos y mayonesa.</p>
+      </div>
+      <div class="menu-item initial-hidden">
+        <h3><i class="fas fa-sandwich"></i> Tiki</h3>
+        <span class="price">5,80€</span>
+        <p class="description">Tortilla francesa, lomo adobado, bacon, queso Edam, lechuga, tomate y alioli.</p>
+      </div>
+      <div class="menu-item initial-hidden">
+        <h3><i class="fas fa-cheese"></i> Molon</h3>
+        <span class="price">5,80€</span>
+        <p class="description">Lomo adobado, bacon, queso manchego, queso edam, lechuga, tomate y alioli.</p>
+      </div>
+      <div class="menu-item initial-hidden">
+        <h3><i class="fas fa-football"></i> Messi</h3>
+        <span class="price">6,00€</span>
+        <p class="description">Pollo empanado, jamón cocido, queso edam, huevo, tomate y mayonesa.</p>
+      </div>
+      <div class="menu-item initial-hidden">
+        <h3><i class="fas fa-sandwich"></i> Macanudo</h3>
+        <span class="price">6,10€</span>
+        <p class="description">Lomo de cerdo aliñado, queso edam, bacon, huevo, lechuga, tomate y mayonesa.</p>
+      </div>
+      <div class="menu-item initial-hidden">
+        <h3><i class="fas fa-sandwich"></i> Canchero</h3>
+        <span class="price">6,10€</span>
+        <p class="description">Pollo, bacon, jamón cocido, queso edam, huevo, lechuga, tomate y mayonesa.</p>
+      </div>
+      <div class="menu-item initial-hidden">
+        <h3><i class="fas fa-star"></i> Capitano</h3>
+        <span class="price">6,90€</span>
+        <p class="description">Pollo, doble de bacon, doble queso edam, lomo adobado, huevo, cebolla caramelizada y alioli.</p>
+      </div>
+      <div class="menu-item initial-hidden">
+        <h3><i class="fas fa-fire"></i> Mucha-Mecha</h3>
+        <span class="price">8,50€</span>
+        <p class="description">Carne deshilachada (pulled pork), doble burguer ternera, bacon, cebolla caramelizada, queso edam y alioli.</p>
+      </div>
+    </div>
+    
+    <div class="menu-category">
+      <h3>Desayunos</h3>
+    </div>
+    <div class="menu">
+      <div class="menu-item initial-hidden">
+        <h3><i class="fas fa-bread-slice"></i> Croissant Saludable</h3>
+        <span class="price">3,70€</span>
+        <p class="description">Croissant artesanal de mantequilla AOP, aguacate hass, pavo ahumado, philadelphia light y chía. Opción de añadir huevo pochado.</p>
+      </div>
+      
+      <div class="menu-item initial-hidden">
+        <h3><i class="fas fa-bacon"></i> Tradicional Mixto</h3>
+        <span class="price">2,50€/3,50€</span>
+        <p class="description">Jamón cocido premium, queso emmental y mantequilla de cultivo francés. Pan blanco o integral de fermentación lenta.</p>
+      </div>
+    </div>
+    
+    <div class="menu-category">
+      <h3>Bebidas</h3>
+    </div>
+    <div class="menu">
+      <div class="menu-item initial-hidden">
+        <h3><i class="fas fa-coffee"></i> Café Expresso</h3>
+        <span class="price">1,20€</span>
+        <p class="description">Café arábica de altura tostado artesanalmente en Málaga. Granos seleccionados de Colombia y Brasil.</p>
+      </div>
+      
+      <div class="menu-item initial-hidden">
+        <h3><i class="fas fa-mug-hot"></i> Cappuccino</h3>
+        <span class="price">1,80€</span>
+        <p class="description">Espresso perfecto con leche entera orgánica vaporizada y espuma cremosa. Opción de canela o cacao.</p>
+      </div>
+    </div>
+
+    <div class="menu-category">
+      <h3>Ensaladas</h3>
+    </div>
+    <div class="menu">
+      <div class="menu-item initial-hidden">
+        <h3><i class="fas fa-salad"></i> Mixta</h3>
+        <span class="price">6,90€</span>
+        <p class="description">Lechuga, tomate, cebolla, atún, maíz y bocas de mar.</p>
+      </div>
+      <div class="menu-item initial-hidden">
+        <h3><i class="fas fa-leaf"></i> Cesar</h3>
+        <span class="price">8,50€</span>
+        <p class="description">Lechuga, pollo a la plancha, pan frito, queso parmesano y salsa cesar.</p>
+      </div>
+      <div class="menu-item initial-hidden">
+        <h3><i class="fas fa-cheese"></i> Cabrina</h3>
+        <span class="price">8,80€</span>
+        <p class="description">Lechuga, queso de cabra, pollo rebozado, bacon y nueces.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="trabaja-con-nosotros" class="work-with-us">
+    <h2 class="section-title" id="work-with-us-toggle">
+      Trabaja con Nosotros <i class="fas fa-chevron-down"></i>
+    </h2>
+    <div class="work-with-us-content initial-hidden">
+      <p>¿Te apasiona el mundo de la gastronomía y el buen servicio? En Piola Burguer Café buscamos personas con energía, creatividad y ganas de formar parte de nuestro equipo. Si te identificas con nuestra esencia "Piola", ¡nos encantaría conocerte!</p>
+      
+      <form action="#" method="POST" enctype="multipart/form-data">
+        <div class="form-group">
+          <label for="nombre">Nombre completo:</label>
+          <input type="text" id="nombre" name="nombre" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Correo electrónico:</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+        <div class="form-group">
+          <label for="telefono">Teléfono:</label>
+          <input type="tel" id="telefono" name="telefono" required>
+        </div>
+        <div class="form-group">
+          <label for="mensaje">Cuéntanos sobre ti y tu experiencia:</label>
+          <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="cv">Adjunta tu CV (PDF, DOCX):</label>
+          <input type="file" id="cv" name="cv" accept=".pdf,.doc,.docx" required>
+        </div>
+        <input type="submit" value="Enviar Solicitud">
+      </form>
+      <p style="margin-top: 2rem; font-size: 0.9rem; color: var(--gray-text);">Nos pondremos en contacto contigo si tu perfil encaja con nuestras necesidades.</p>
+    </div>
+  </section>
+
+  <section id="contacto" class="contact">
+    <h2 class="section-title">Visítanos</h2>
+    <div class="contact-info">
+      <div class="contact-item initial-hidden">
+        <i class="fas fa-map-marker-alt"></i>
+        <h4>Dirección</h4>
+        <p>C. Villafuerte, 42<br>Málaga-Este, 29017 Málaga, España</p>
+      </div>
+      
+      <div class="contact-item initial-hidden">
+        <i class="fas fa-phone-alt"></i>
+        <h4>Teléfono</h4>
+        <p>+34 951 468 972</p>
+      </div>
+      
+      <div class="contact-item initial-hidden">
+        <i class="fas fa-clock"></i>
+        <h4>Horarios</h4>
+        <p><strong>Lunes a Jueves:</strong> 8:30 - 13:00 y 19:30 - 22:30<br>
+           <strong>Viernes:</strong> 8:30 - 13:00 y 20:00 - 23:00<br>
+           <strong>Sábados:</strong> 9:00 - 13:00 y 20:00 - 23:00<br>
+           <strong>Domingo:</strong> Cerrado</p>
+      </div>
+      
+      <div class="contact-item initial-hidden">
+        <i class="fas fa-envelope"></i>
+        <h4>Email</h4>
+        <p>reservas@piolaburguer.es</p>
+      </div>
+    </div>
+    
+    <a href="tel:+34951468972" class="cta-button">Hacer una Reserva</a>
+
+    <div class="map-container">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3198.8576479008985!2d-4.373970923237149!3d36.721471772274416!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd72f854a22b5123%3A0xe54e2920f26b5286!2sPiola%20Burguer%20Caf%C3%A9!5e0!3m2!1sen!2ses!4v1700000000000!5m2!1sen!2ses" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Ubicación de Piola Burguer Café en C. Villafuerte, 42, Málaga"></iframe>
+    </div>
+  </section>
+
+  <section id="reseñas" class="review-section">
+    <h2 class="section-title" id="review-toggle">
+      Deja tu Reseña <i class="fas fa-chevron-down"></i>
+    </h2>
+    <div class="review-section-content initial-hidden">
+      <p>Tu opinión es importante para nosotros. Ayúdanos a mejorar compartiendo tu experiencia en Piola Burguer Café.</p>
+      
+      <form action="#" method="POST" enctype="multipart/form-data">
+        <div class="form-group">
+          <label for="review-name">Nombre:</label>
+          <input type="text" id="review-name" name="review-name" required>
+        </div>
+        <div class="form-group">
+          <label for="review-email">Correo electrónico:</label>
+          <input type="email" id="review-email" name="review-email" required>
+        </div>
+        <div class="form-group">
+          <label for="review-rating">Valoración:</label>
+          <select id="review-rating" name="review-rating" required>
+            <option value="">Selecciona una valoración</option>
+            <option value="5">5 Estrellas - Excelente</option>
+            <option value="4">4 Estrellas - Muy Bueno</option>
+            <option value="3">3 Estrellas - Bueno</option>
+            <option value="2">2 Estrellas - Regular</option>
+            <option value="1">1 Estrella - Malo</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="review-text">Tu Reseña:</label>
+          <textarea id="review-text" name="review-text" rows="5" required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="review-photo">Adjunta una foto (opcional):</label>
+          <input type="file" id="review-photo" name="review-photo" accept="image/*">
+        </div>
+        <input type="submit" value="Enviar Reseña">
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-column">
+        <h4>Sobre Nosotros</h4>
+        <p>Piola Burguer Café es más que un restaurante, es una experiencia gastronómica que combina tradición e innovación en el corazón de Málaga.</p>
+        <div class="social-links">
+          <a href="https://www.facebook.com/piolaburguercafe" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/piolaburguercafe?igsh=NXlsdmo0amtvcTFj" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.tiktok.com/@piolacafeburguer?_t=ZN-8wqM0MgRBvK&_r=1" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+          <a href="#" target="_blank" rel="noopener noreferrer" aria-label="TripAdvisor"><i class="fab fa-tripadvisor"></i></a>
+        </div>
+      </div>
+      
+      <div class="footer-column">
+        <h4>Enlaces Rápidos</h4>
+        <a href="#inicio">Inicio</a>
+        <a href="#nosotros">Sobre Nosotros</a>
+        <a href="#menu">Menú</a>
+        <a href="#trabaja-con-nosotros">Trabaja con Nosotros</a>
+        <a href="#reseñas">Reseñas</a>
+        <a href="#contacto">Contacto</a>
+        <a href="#">Política de Privacidad</a> 
+      </div>
+      
+      <div class="footer-column">
+        <h4>Horarios</h4>
+        <p><strong>Lunes a Jueves:</strong> 8:30 - 13:00 y 19:30 - 22:30</p>
+        <p><strong>Viernes:</strong> 8:30 - 13:00 y 20:00 - 23:00</p>
+        <p><strong>Sábados:</strong> 9:00 - 13:00 y 20:00 - 23:00</p>
+        <p><strong>Domingo:</strong> Cerrado</p>
+      </div>
+      
+      <div class="footer-column">
+        <h4>Contacto</h4>
+        <p><i class="fas fa-map-marker-alt"></i> C. Villafuerte, 42, Málaga-Este, 29017 Málaga</p>
+        <p><i class="fas fa-phone-alt"></i> +34 951 468 972</p>
+        <p><i class="fas fa-envelope"></i> hola@piolaburguer.es</p>
+      </div>
+    </div>
+    
+    <div class="copyright">
+      <p>© 2023 Piola Burguer Café. Todos los derechos reservados. | Diseñado con <i class="fas fa-heart" style="color: #e74c3c;"></i> por nuestro equipo</p>
+    </div>
+  </footer>
+
+  <div id="discount-message" class="discount-message"></div>
+
+  <div id="prize-cups-container" class="prize-cups-container">
+    </div>
+
+  <script>
+    // Smooth scrolling para los enlaces del menú y pie de página
+    document.querySelectorAll('nav a, .footer-column a').forEach(anchor => {
+      // Solo aplica smooth scrolling a enlaces que comienzan con '#'
+      if(anchor.getAttribute('href').startsWith('#')) {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault(); // Previene el comportamiento por defecto del enlace
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            target.scrollIntoView({
+              behavior: 'smooth', // Desplazamiento suave
+              block: 'start' // Alinea el elemento al inicio de la ventana
+            });
+            
+            // Actualizar URL sin recargar la página para una mejor experiencia de usuario
+            history.pushState(null, null, this.getAttribute('href'));
+          }
+        });
+      }
+    });
+
+    // Función para animar elementos al hacer scroll
+    const animateOnScroll = (elements, animationClass) => {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(animationClass);
+            observer.unobserve(entry.target); // Deja de observar una vez que el elemento se ha animado
+          }
+        });
+      }, {
+        threshold: 0.1, // El 10% del elemento debe ser visible para activar la animación
+        rootMargin: '0px 0px -100px 0px' // Reduce el área de activación en 100px desde abajo
+      });
+
+      elements.forEach(element => {
+        // Añade una clase inicial para el estado oculto y con transición
+        element.classList.add('initial-hidden');
+        observer.observe(element); // Empieza a observar el elemento
+      });
+    };
+
+    // Aplicar animaciones a los elementos deseados
+    document.addEventListener('DOMContentLoaded', () => {
+      // Incluye los elementos de la sección 'nosotros' en la animación
+      const animatedElements = document.querySelectorAll('.menu-item, .feature, .contact-item, .work-with-us, .review-section'); // Añadida la nueva sección
+      animateOnScroll(animatedElements, 'animate-visible'); 
+    });
+    
+    // Cambiar estilo del navbar al hacer scroll para darle un efecto "flotante"
+    window.addEventListener('scroll', () => {
+      const nav = document.querySelector('nav');
+      if (window.scrollY > 100) { // Cuando el scroll supera los 100px
+        nav.style.boxShadow = '0 4px 15px rgba(0,0,0,0.1)';
+        nav.style.background = 'rgba(255,255,255,0.95)'; // Fondo ligeramente transparente
+      } else {
+        nav.style.boxShadow = '0 2px 4px rgba(0,0,0,0.1)';
+        nav.style.background = '#fff';
+      }
+    });
+
+    // Lógica para el menú hamburguesa
+    document.getElementById('mobile-menu').addEventListener('click', function() {
+      const navLinks = document.querySelector('.nav-links');
+      navLinks.classList.toggle('active');
+    });
+
+    // Cerrar el menú al hacer clic en un enlace (solo en móvil)
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            const navLinks = document.querySelector('.nav-links');
+            if (navLinks.classList.contains('active')) {
+                navLinks.classList.remove('active');
+            }
+        });
+    });
+
+    // Lógica para el acordeón de "Trabaja con Nosotros"
+    // CAMBIO: Lógica corregida para alternar la dirección del icono de flecha.
+    document.getElementById('work-with-us-toggle').addEventListener('click', function() {
+      const content = this.nextElementSibling; // El div que contiene el contenido
+      const icon = this.querySelector('i'); // El icono de la flecha
+
+      if (content.classList.contains('expanded')) {
+        content.classList.remove('expanded');
+        icon.classList.remove('fa-chevron-up');
+        icon.classList.add('fa-chevron-down');
+      } else {
+        content.classList.add('expanded');
+        icon.classList.remove('fa-chevron-down');
+        icon.classList.add('fa-chevron-up');
+      }
+    });
+
+    // Lógica para el acordeón de "Deja tu Reseña"
+    // CAMBIO: Lógica corregida para alternar la dirección del icono de flecha.
+    document.getElementById('review-toggle').addEventListener('click', function() {
+      const content = this.nextElementSibling; // El div que contiene el contenido
+      const icon = this.querySelector('i'); // El icono de la flecha
+
+      if (content.classList.contains('expanded')) {
+        content.classList.remove('expanded');
+        icon.classList.remove('fa-chevron-up');
+        icon.classList.add('fa-chevron-down');
+      } else {
+        content.classList.add('expanded');
+        icon.classList.remove('fa-chevron-down');
+        icon.classList.add('fa-chevron-up');
+      }
+    });
+
+    // Asegurarse de que el contenido de "Trabaja con Nosotros" y "Deja tu Reseña" estén inicialmente ocultos
+    document.addEventListener('DOMContentLoaded', () => {
+      const workContent = document.querySelector('.work-with-us-content');
+      const workToggle = document.getElementById('work-with-us-toggle');
+      if (workContent && workToggle) {
+        workContent.classList.remove('expanded'); // Asegura que esté colapsado al cargar
+        workToggle.querySelector('i').classList.add('fa-chevron-down'); // Asegura que la flecha apunte hacia abajo
+      }
+
+      const reviewContent = document.querySelector('.review-section-content');
+      const reviewToggle = document.getElementById('review-toggle');
+      if (reviewContent && reviewToggle) {
+        reviewContent.classList.remove('expanded'); // Asegura que esté colapsado al cargar
+        reviewToggle.querySelector('i').classList.add('fa-chevron-down'); // Asegura que la flecha apunte hacia abajo
+      }
+    });
+
+    // Lógica para el regalo oculto y el juego de las tazas
+    document.addEventListener('DOMContentLoaded', () => {
+        const prizeCupsContainer = document.getElementById('prize-cups-container');
+        const discountMessage = document.getElementById('discount-message');
+        
+        // Definir los posibles premios
+        const prizes = [
+            { type: 'cafe-gratis', text: '¡Felicidades! Has ganado un CAFÉ GRATIS. Muestra esto al personal.' },
+            { type: 'zumo-naranja', text: '¡Enhorabuena! Has ganado un ZUMO DE NARANJA. Muestra esto al personal.' },
+            { type: 'sigue-participando', text: 'Sigue participando. ¡La próxima vez tendrás más suerte!' }
+        ];
+
+        // Función para mostrar el mensaje de descuento
+        function showDiscountMessage(messageText, autoHide = false) {
+            discountMessage.innerHTML = `
+                <p>${messageText}</p>
+                ${autoHide ? '' : '<button id="close-discount-btn">Cerrar</button>'}
+            `;
+            discountMessage.classList.add('show');
+
+            if (autoHide) {
+                setTimeout(() => {
+                    discountMessage.classList.remove('show');
+                }, 3000); // Ocultar después de 3 segundos para el mensaje de "elige"
+            } else {
+                // Solo añadir listener al botón de cerrar si no se oculta automáticamente
+                document.getElementById('close-discount-btn').addEventListener('click', () => {
+                    discountMessage.classList.remove('show');
+                    resetPrizeGame(); // Resetear el juego cuando el premio final se cierra
+                });
+            }
+        }
+
+        // Función para mezclar un array (algoritmo de Fisher-Yates)
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]]; // Intercambio de elementos
+            }
+            return array;
+        }
+
+        // Función para resetear el juego de las tazas y re-habilitar los iconos de regalo
+        function resetPrizeGame() {
+            prizeCupsContainer.style.display = 'none';
+            // Re-habilita todos los iconos de regalo que podrían haber sido clicados
+            document.querySelectorAll('.hidden-gift-icon').forEach(icon => {
+                icon.style.pointerEvents = 'auto';
+                icon.style.opacity = '0.2';
+            });
+            // Limpiar las tazas anteriores y prepararlas para la próxima vez
+            prizeCupsContainer.innerHTML = '';
+        }
+
+        // Función para inicializar y colocar un icono de regalo oculto
+        function placeHiddenGift() {
+            const possibleParents = Array.from(document.querySelectorAll('.menu-item, .feature')); // Elementos donde se puede esconder
+            if (possibleParents.length > 0) {
+                // Filtra los elementos padre que ya tienen un icono de regalo para evitar colocar múltiples en el mismo lugar
+                const availableParents = possibleParents.filter(parent => !parent.querySelector('.hidden-gift-icon'));
+
+                if (availableParents.length > 0) {
+                    const randomIndex = Math.floor(Math.random() * availableParents.length);
+                    const chosenParent = availableParents[randomIndex];
+
+                    const hiddenGiftIcon = document.createElement('div');
+                    hiddenGiftIcon.className = 'hidden-gift-icon'; // Usa la clase para todos los regalos
+                    hiddenGiftIcon.innerHTML = '<i class="fas fa-gift"></i>'; // Icono de regalo genérico
+
+                    chosenParent.appendChild(hiddenGiftIcon);
+
+                    // Adjunta el listener de clic a este nuevo icono de regalo
+                    hiddenGiftIcon.addEventListener('click', () => {
+                        hiddenGiftIcon.style.pointerEvents = 'none'; // Deshabilita este icono específico una vez clicado
+                        hiddenGiftIcon.style.opacity = '0.5'; // Lo desvanece un poco
+
+                        // Genera y mezcla las tazas de premio dinámicamente
+                        const currentPrizes = shuffleArray([...prizes]); // Copia y mezcla los premios
+                        prizeCupsContainer.innerHTML = ''; // Limpia las tazas existentes
+
+                        currentPrizes.forEach(prize => {
+                            const cupDiv = document.createElement('div');
+                            cupDiv.className = 'cup-choice';
+                            cupDiv.dataset.prize = prize.type; // Asigna el tipo de premio al data-attribute
+                            cupDiv.innerHTML = '<i class="fas fa-mug-hot"></i>'; // Todas las tazas se ven igual
+
+                            cupDiv.addEventListener('click', function() {
+                                showDiscountMessage(prize.text, false); // Usa el texto del premio directamente, no auto-ocultar
+                                prizeCupsContainer.style.display = 'none'; // Oculta las tazas al elegir
+                            });
+                            prizeCupsContainer.appendChild(cupDiv);
+                        });
+                        
+                        prizeCupsContainer.style.display = 'flex'; // Muestra las tres tazas
+                        showDiscountMessage('¡Has encontrado el desafío! Elige una taza para tu premio.', true); // Mensaje de "elige", auto-ocultar
+                    });
+                } else {
+                    console.warn('No hay suficientes elementos padre únicos para colocar todos los regalos.');
+                }
+            }
+        }
+
+        // Coloca dos iconos de regalo ocultos al cargar la página
+        placeHiddenGift();
+        placeHiddenGift();
+    });
+  </script>
+</body>
+</html>
